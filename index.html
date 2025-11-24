@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad M2 L6</title>
+
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <!-- Vincular jQuery desde archivo descargado -->
+    <script src="jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap 4 JS (depende de jQuery) -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+
+</head>
+<body class="p-4">
+     
+    <h1 class="mb-4">jQuery</h1>
+
+    <!-- LISTA UL -->
+    <ul id="miLista">
+        <li>Elemento 1</li>
+        <li>Elemento 2</li>
+        <li>Elemento 3</li>
+    </ul>
+
+     <!-- BOTON PARA OCULTAR/MOSTRAR -->
+    <button id="btnToggle" class="btn btn-primary mt-3">Ocultar lista</button>
+
+    <hr>
+
+    <!-- PLUGIN BOOTSTRAP-JQUERY: TOOLTIP -->
+    <button class="btn btn-info"
+            data-toggle="tooltip"
+            data-placement="right"
+            title="Este es un tooltip de Bootstrap">
+        Pasar el mouse aqui
+    </button>
+
+<!-- SCRIPT JQUERY -->
+    <script>
+
+        // =============================
+        // Manipulacion del DOM
+        // =============================
+
+        // Cambiar color del texto de los li
+        $("#miLista li").css("color", "blue");
+
+        // Agregar dinamicamente un cuarto elemento y cambia color 
+        $("#miLista").append("<li>Elemento 4 (agregado con jQuery)</li>").css("color", "blue");
+
+
+        // =============================
+        // Eventos en jQuery
+        // =============================
+
+        $("#btnToggle").click(function(){
+
+            if ($("#miLista").is(":visible")) {
+
+                // Ocultar la lista
+                $("#miLista").hide();
+
+                // Cambiar texto del boton
+                $("#btnToggle").text("Mostrar lista");
+
+            } else {
+
+                // Mostrar la lista
+                $("#miLista").show();
+
+                // Cambiar texto del botón
+                $("#btnToggle").text("Ocultar lista");
+            }
+        });
+
+
+        // =============================
+        // Inicializar el plugin Tooltip
+        // =============================
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+
+    </script>
+
+    <!-- Codigo jQuery personalizado -->
+    <script>
+        $(document).ready(function(){
+            console.log("jQuery funciona");
+        });
+    </script>
+
+</body>
+</html>
